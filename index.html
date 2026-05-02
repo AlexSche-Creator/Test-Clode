@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>3D Prompt Studio · Three.js + STL</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a84ff'/%3E%3Cpath d='M9 22 L16 8 L23 22 Z' fill='white'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▲</span>
+      <h1>3D Prompt Studio</h1>
+    </div>
+    <button id="help-toggle" class="ghost" aria-label="Помощь">?</button>
+  </header>
+
+  <main>
+    <section class="viewer-wrap">
+      <canvas id="viewer"></canvas>
+      <div id="status" class="status" data-kind="info">Загрузка…</div>
+    </section>
+
+    <section class="controls">
+      <label for="prompt" class="label">Текстовый запрос</label>
+      <textarea id="prompt" rows="2" placeholder="Например: 5 синих сфер кругом, красный куб большой, зелёный тор"></textarea>
+
+      <div class="actions">
+        <button id="build" class="primary">Собрать</button>
+        <button id="clear" class="secondary">Очистить</button>
+        <button id="export" class="secondary">Скачать STL</button>
+      </div>
+
+      <div class="examples">
+        <button class="example chip" data-prompt="красный куб и синяя сфера">красный куб + синяя сфера</button>
+        <button class="example chip" data-prompt="5 жёлтых сфер кругом">5 жёлтых сфер кругом</button>
+        <button class="example chip" data-prompt="3 зелёных куба башней">3 зелёных куба башней</button>
+        <button class="example chip" data-prompt="9 фиолетовых конусов сеткой">9 фиолетовых конусов сеткой</button>
+        <button class="example chip" data-prompt="золотой тор и серебряная капсула">тор + капсула</button>
+        <button class="example chip" data-prompt="оранжевая пирамида большая">большая пирамида</button>
+        <button class="example chip" data-prompt="7 розовых звёзд случайно">7 звёзд случайно</button>
+        <button class="example chip" data-prompt="белый икосаэдр и чёрный додекаэдр">икоса + додека</button>
+      </div>
+    </section>
+  </main>
+
+  <aside id="help-panel" class="help-panel">
+    <h2>Подсказка</h2>
+    <div id="help-content"></div>
+    <p class="hint">Совет: на iPhone STL откроется в «Файлах», там можно его передать в Shapr3D, Reality Composer или 3D-принтер.</p>
+  </aside>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

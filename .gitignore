@@ -1,0 +1,4 @@
+.three-mock-*/
+node_modules/
+*.log
+.DS_Store
